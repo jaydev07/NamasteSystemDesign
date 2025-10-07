@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h1>Long Polling</h1>
+        <div id="data"></div>
+
+        <script>
+            let lastData = null;
+            const getData = async (lastData) => {
+                try {
+                    const reponse = await fetch(`http://localhost:3000/getData?lastData=${lastData}`);
+                    const result = await reponse.json();
+
+                    document.getElementById("data").innerHTML = result.data;
+                    // lastData = result.data;
+
+                    getData(result.data);
+                } catch(err) {
+                    console.log(err);
+                }
+            }
+            getData(lastData);
+        </script>
+    </body>
+</html>

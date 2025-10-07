@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h1>Short Polling</h1>
+    <div id="data"></div>
+
+    <script>
+        const getData = async () => {
+            try {
+                const response = await fetch("http://localhost:3000/getData");
+                const result = await response.json();
+
+                document.getElementById("data").innerHTML = result.data;
+            } catch(err) {
+                console.log(err);
+            }
+        };
+
+        let intervalId = null;
+        // Requesting server envery 5s for updated data
+        intervalId = setInterval(() => {
+            getData();
+        }, 5000);
+
+        // In future
+        // clearInterval(intervalId);
+    </script>
+</body>
+</html>
